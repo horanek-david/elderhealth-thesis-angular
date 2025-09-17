@@ -1,0 +1,33 @@
+.background {
+    display: flex;
+    min-height: 90vh;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+    
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e1e5e9;
+    border-radius: 12px;
+    border-top: 4px solid #000000;
+    padding: 40px;
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.1),
+        0 20px 48px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.15),
+        0 25px 60px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
