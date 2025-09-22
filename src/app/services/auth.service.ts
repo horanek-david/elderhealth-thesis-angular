@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import{ HttpClient, HttpHeaders} from '@angular/common/http'
-import { User } from "../model/user";
+import { loginUser } from "../model/loginUser";
 import { AuthResponse } from "../model/authresponse";
 import { catchError, map, throwError } from "rxjs";
 
@@ -15,7 +15,7 @@ export class AuthService {
         private http: HttpClient
     ){}
 
-    loginUser(data: User) {
+    loginUser(data: loginUser) {
         const url = `${this.serviceUrl}/api/user/login`;
         return this.http.post<AuthResponse>(url, data).pipe(
             map(response => {

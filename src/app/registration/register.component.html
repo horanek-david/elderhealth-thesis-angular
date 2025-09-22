@@ -1,0 +1,98 @@
+<!--Element container card-->
+<div class="background">
+  <div class="container">
+    <div class="card" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+
+      <!--Header title-->
+      <div class="card-header">
+        <h2>Elderhealth Gyógyszerközpont</h2>
+      </div>
+
+      
+      <!--Login input form-->
+      <form (ngSubmit)="onSubmit()">
+
+        <!--Fullname input-->
+        <div class="input-position">
+          <div class="input-design">
+            <input id="fullName" name="fullName" [(ngModel)]="fullName" placeholder="Teljes név" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <!--Username input-->
+        <div class="input-position">
+          <div class="input-design">
+            <input id="userName" name="userName" [(ngModel)]="userName" placeholder="Felhasználó név" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <!--Email input-->
+        <div class="input-position">
+          <div class="input-design">
+            <input id="email" name="email" [(ngModel)]="email" placeholder="Email" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <!--Password input-->
+        <div class="input-position">
+          <div class="input-design password">
+            <input id="password" type="password" name="password" [(ngModel)]="password" type="password" placeholder="Jelszó" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+            
+            <!--Show button-->
+            <button type="button" class="password-show" id="showPassword">
+              <span class="show-icon"></span>
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="input-position">
+            <input id="birthdate" name="birthdate" type="date" class="date" [(ngModel)]="birthdate"/>
+        </div>
+
+        <!--Register button-->
+        <button type="submit" class="register-btn">
+          <span class="btn-text">Regisztrálás</span>
+        </button>
+      </form>
+
+      <div class="divider">
+          <span [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">Ha már regisztrált</span>
+      </div>
+
+      
+      <!--Login button-->
+      <div class="login">
+          <button type="button" class="login-btn" (click)="toLoginPage()">
+              <span>Bejelentkezés</span>
+          </button>
+      </div>
+
+      <div class="footer">
+          <a href="#" class="link">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="#" class="link">Terms of Service</a>
+          <span class="separator">•</span>
+          <a href="#" class="link">Support</a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
+</div>
+

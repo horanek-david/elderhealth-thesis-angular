@@ -1,0 +1,330 @@
+.background {
+    display: flex;
+    min-height: 90vh;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+    
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.card {
+    border-radius: 12px;
+    padding: 40px;
+    padding-top: 10px;
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.1),
+        0 20px 48px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+.card.dark-theme {
+    background: #161616;
+    border: 1px solid #161616;
+    border-top: 4px solid #000000;
+}
+
+.card.light-theme {
+    background: #ffffff;
+    border: 1px solid #e1e5e9;
+    border-top: 4px solid #000000;
+}
+
+.card:hover {
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.15),
+        0 25px 60px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    color: #1e293b;
+    font-size: 1.875rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+}
+
+.input-position {
+    margin-bottom: 30px;
+    margin-right: 42px;
+}
+
+.input-design {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-design input {
+    border-radius: 8px;
+    padding: 16px 16px;
+    color: #2563eb;
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    width: 100%;
+    outline: none;
+}
+
+.input-design input.dark-theme {
+    background: #161616;
+    border: 2px solid #000000;
+}
+
+.input-design input.light-theme {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+}
+
+.input-design input:focus.dark-theme {
+    background: #161616;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-design input:focus.light-theme {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.password-show {
+    position: absolute;
+    top: 50%;
+    left: 95%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: #64748b;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+.password-show:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.show-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background-image: url('../../assets/icons/visibility.png');
+    background-repeat: no-repeat;
+}
+
+.password-show:hover .show-icon {
+    background-image: url('../../assets/icons/visibility_blue.png')}
+
+.show-icon.show-password {
+    background-image: url('../../assets/icons/visibility_off.png')
+}
+
+.date {
+    background-color: #2563eb;
+    padding: 5px;
+    font-family: "Roboto Mono", monospace;
+    color: #ffffff;
+    font-size: 13px;
+    border: none;
+    border-radius: 5px;
+}
+
+.register-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.register-btn:active {
+    transform: translateY(0);
+}
+
+.btn-text {
+    transition: opacity 0.3s ease;
+}
+
+.divider {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #dddee0;
+    transform: translateY(-50%);
+}
+
+.divider span {
+    background: #161616;
+    color: #64748b;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.divider span.dark-theme {
+    background: #161616;
+}
+
+.divider span.light-theme {
+    background: #ffffff;
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.login-btn {
+    background: #4267B2;
+    border: 2px solid #4770c4;
+    border-radius: 8px;
+    padding: 14px 20px;
+    color: #cfd3d8;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.login-btn:hover {
+    background: #2c4577;
+    border-color: #3c568a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #64748b;
+}
+
+.link {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.link:hover {
+    color: #2563eb;
+}
+
+.separator {
+    color: #64748b;
+    margin: 0 8px;
+    font-size: 12px;
+}
+
+#toggle-btn {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#toggle-btn2 {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dark-btn {
+    background: linear-gradient(80deg, #2a2a2acc 20%, #1c1c1cd5 90%);
+    border: 2px solid #161616;
+}
+
+.toggle-dark {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    background-image: url('../../assets/icons/dark_mode.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+}
+
+.light-btn {
+    background: linear-gradient(80deg, #a8a1a1 20%, #bbb7b7 90%);
+    border: 2px solid #686565;
+}
+
+.toggle-light {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    background-image: url('../../assets/icons/light_mode.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+}
+
+.dark-show {
+    display: block;
+}
+.dark-not-show {
+    display: none;
+}
+
+.light-show {
+    display: block;
+}
+.light-not-show {
+    display: none;
+}

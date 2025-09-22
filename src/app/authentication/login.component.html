@@ -1,21 +1,90 @@
+<!--Element container card-->
 <div class="background">
   <div class="container">
-    <div class="card">
+    <div class="card" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+
+      <!--Header title-->
       <div class="card-header">
         <h2>Elderhealth Gyógyszerközpont</h2>
         <p>Jelentkezzen be a fiókjába</p>
       </div>
+
+      
+      <!--Login input form-->
       <form (ngSubmit)="onSubmit()">
-        <div>
-          <input id="userName" name="userName" placeholder="Felhasználó név" [(ngModel)]="userName" />
+
+        <!--Username input-->
+        <div class="input-position">
+          <div class="input-design">
+            <input id="userName" name="userName" [(ngModel)]="userName" placeholder="Felhasználó név" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+          </div>
+          <span class="error-message" id="emailError"></span>
         </div>
-        <div>
-          <input id="password" name="password" placeholder="Jelszó" [(ngModel)]="password" type="password" />
+
+        <!--Password input-->
+        <div class="input-position">
+          <div class="input-design password">
+            <input id="password" type="password" name="password" [(ngModel)]="password" type="password" placeholder="Jelszó" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" />
+            
+            <!--Show button-->
+            <button type="button" class="password-show" id="showPassword">
+              <span class="show-icon"></span>
+            </button>
+          </div>
         </div>
-        <button type="submit">OK</button>
+
+        
+        <!--"Remember me" button and "Forget your password" link-->
+        <div class="options">
+          <div class="remember-me">
+            <input type="checkbox" id="remember">
+            <label class="checkbox-container">
+              Maradjon bejelentkezve
+            </label>
+          </div>
+          <a href="#" class="forgot-password">Elfelejtette a jelszavát?</a>
+        </div>
+
+        <!--TLogin button-->
+        <button type="submit" class="login-btn">
+          <span class="btn-text">Bejelentkezés</span>
+        </button>
       </form>
+
+      <div class="divider">
+          <span [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">Ha még nem regisztrált</span>
+      </div>
+
+      
+      <!--Register button-->
+      <div class="register">
+          <button type="button" class="register-btn" (click)="toRegisterPage()">
+              <span>Regisztrálás</span>
+          </button>
+      </div>
+
+      <div class="footer">
+          <a href="#" class="link">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="#" class="link">Terms of Service</a>
+          <span class="separator">•</span>
+          <a href="#" class="link">Support</a>
+      </div>
+
     </div>
 
   </div>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
 </div>
 

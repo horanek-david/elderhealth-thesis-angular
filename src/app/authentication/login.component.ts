@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { AuthService } from "../services/auth.service";
-import { User } from "../model/user";
+import { loginUser } from "../model/loginUser";
+import { Router } from "@angular/router";
 
 @Component({
     selector: 'app-login',
@@ -11,15 +12,18 @@ export class LoginComponent implements OnInit {
     
     constructor(
         private authService: AuthService,
+        private router: Router,
     ) {}
     
     ngOnInit(): void {
        
     }
 
+    isDarkMode = false;
+
     userName = '';
     password = '';
-    user: User | any={};
+    user: loginUser | any={};
 
     onSubmit() {
         console.log('User:', this.userName);
@@ -30,6 +34,14 @@ export class LoginComponent implements OnInit {
 
         this.authService.loginUser(this.user).subscribe(data => {
         })
+    }
+
+    toRegisterPage(){
+        this.router.navigate(['/register']);
+    }
+
+    toggleTheme(){
+        this.isDarkMode = !this.isDarkMode;
     }
 
 }
