@@ -4,9 +4,7 @@ import { catchError, Observable, throwError } from "rxjs";
 import { JwtHelperService } from "@auth0/angular-jwt";
 import { Router } from "@angular/router";
 
-@Injectable({
-    providedIn: 'root'
-})
+@Injectable()
 export class InterceptorService implements HttpInterceptor {
 
     private jwtHelper = new JwtHelperService()
@@ -41,10 +39,9 @@ export class InterceptorService implements HttpInterceptor {
         //Add token to the request.
         const clonedRequest = req.clone({
             setHeaders: {
-                Authorization: `Bearer: ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
-
 
         return next.handle(clonedRequest).pipe(
             catchError(error => {

@@ -1,0 +1,300 @@
+.home-container {
+    margin: auto;
+    position: relative;
+    height: 880px;
+    background-color: rgba(245, 245, 245, 0.089);
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.nav {
+    position: relative;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.nav.dark-theme, .main-container.dark-theme, .calendar-container.dark-theme {
+    background-color: #161616b7;
+}
+
+.nav.light-theme, .main-container.light-theme, .calendar-container.light-theme {
+    background-color: #ffffff;
+}
+
+.nav-title {
+    color: #ffffff;
+    margin-right: 1450px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+
+.logo {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 2280px;
+    width: 130px;
+    height: 34px;
+    background-image: url('../../assets/icons/health.png');
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.calendar {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 720px;
+    width: 150px;
+    height: 34px;
+    background-image: url('../../assets/icons/calendar.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-position: right;
+}
+
+.calendar span{
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.calendar:hover {
+    background-image: url('../../assets/icons/calendar_blue.png');
+}
+
+.calendar span:hover {
+    color: #2563eb;
+}
+
+.admin {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 900px;
+    width: 155px;
+    height: 34px;
+    background-image: url('../../assets/icons/admin.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-position: right;
+}
+
+.admin span{
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.admin:hover {
+    background-image: url('../../assets/icons/admin_blue.png');
+}
+
+.admin span:hover {
+    color: #2563eb;
+}
+
+.medicines {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 460px;
+    width: 230px;
+    height: 34px;
+    background-image: url('../../assets/icons/medication.png');
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.medicines span{
+    color: #64748b;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+
+.medicines:hover {
+    background-image: url('../../assets/icons/medication_blue.png');
+}
+
+.medicines span:hover {
+    color: #2563eb;
+}
+
+.profil {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 300px;
+    width: 130px;
+    height: 34px;
+    background-image: url('../../assets/icons/account_box.png');
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.profil span{
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.profil:hover {
+    background-image: url('../../assets/icons/account_box_blue.png');
+}
+
+.profil span:hover {
+    color: #2563eb;
+}
+
+.logout {
+    position: absolute;
+    background: #2563eb;
+    border: none;
+    cursor: pointer;    
+    width: 250px;
+    height: 64px;
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.logout span{
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.logout:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.divider1 {
+    height: 25px;
+    border-right: 2px solid #64748b;
+    margin-right: 175px;
+}
+.divider2 {
+    height: 25px;
+    border-right: 2px solid #64748b;
+    margin-right: 265px;
+}
+.divider3 {
+    height: 25px;
+    border-right: 2px solid #64748b;
+    margin-right: 425px;
+}
+
+.part-container {
+    display: flex;
+}
+
+.calendar-container {
+    margin-top: 5px;
+    margin-right: 5px;
+    height: 810px;
+    width: 370px;
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+
+.main-container {
+    margin-top: 5px;
+    height: 810px;
+    width: 1500px;
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+
+
+#toggle-btn {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#toggle-btn2 {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dark-btn {
+    background: linear-gradient(80deg, #2a2a2acc 20%, #1c1c1cd5 90%);
+    border: 2px solid #161616;
+}
+
+.toggle-dark {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    background-image: url('../../assets/icons/dark_mode.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+}
+
+.light-btn {
+    background: linear-gradient(80deg, #a8a1a1 20%, #bbb7b7 90%);
+    border: 2px solid #686565;
+}
+
+.toggle-light {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    background-image: url('../../assets/icons/light_mode.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+}
+
+.dark-show {
+    display: block;
+}
+.dark-not-show {
+    display: none;
+}
+
+.light-show {
+    display: block;
+}
+.light-not-show {
+    display: none;
+}

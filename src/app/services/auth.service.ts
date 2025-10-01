@@ -29,4 +29,8 @@ export class AuthService {
         );
     }
 
+    logoutUser(){
+        localStorage.clear();
+    }
+
 }

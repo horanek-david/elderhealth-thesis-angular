@@ -1,0 +1,29 @@
+<div *ngIf="showToolbar">
+    <button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Előző</button>
+    <button mwlCalendarToday [(viewDate)]="viewDate">Ma</button>
+    <button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Következő</button>
+
+    <h3>{{ viewDate | calendarDate: (view + 'ViewTitle') : 'hu' }}</h3>
+
+    <button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">Hónap</button>
+    <button (click)="setView(CalendarView.Week)"  [class.active]="view === CalendarView.Week">Hét</button>
+    <button (click)="setView(CalendarView.Day)"   [class.active]="view === CalendarView.Day">Nap</button>
+</div>
+
+<mwl-calendar-month-view
+    *ngIf="view === CalendarView.Month"
+    [viewDate]="viewDate"
+    [events]="events">
+</mwl-calendar-month-view>
+
+<mwl-calendar-week-view
+    *ngIf="view === CalendarView.Week"
+    [viewDate]="viewDate"
+    [events]="events">
+</mwl-calendar-week-view>
+
+<mwl-calendar-day-view
+    *ngIf="view === CalendarView.Day"
+    [viewDate]="viewDate"
+    [events]="events">
+</mwl-calendar-day-view>

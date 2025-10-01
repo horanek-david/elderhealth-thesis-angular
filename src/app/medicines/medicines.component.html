@@ -1,0 +1,81 @@
+<div class="home-container">
+
+    <!--Navigaton bar-->
+    <div class="nav" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'"></p>
+        <p class="nav-title">Elderhealth</p>
+        <button class="admin">
+          <span>Admin</span>
+        </button><p class="divider1"></p>
+        <button class="calendar" >
+          <span>Naptár</span>
+        </button>
+        <p class="divider2"></p>
+        <button class="medicines" >
+          <span>Gyógyszerek</span>
+        </button>
+        <p class="divider3"></p>
+        <button class="profil" >
+          <span>Fiók</span>
+        </button>
+        <button class="logout">
+          <span>Kijelentkezés</span>
+        </button>
+    </div>
+
+    <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+      
+      <div class="search">
+        <input class="search-input" type="search" name="search"
+                [(ngModel)]="enteredSearchValue" 
+                (keyup.enter)="onSearchTextChanged()" 
+                placeholder="Keresés..." 
+                [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'"/>
+      </div>
+
+      <table class="table table-striped" [ngClass]="isDarkMode ? 'dark-striped' : ''">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">TKSZÁM</th>
+            <th scope="col">NÉV</th>
+            <th scope="col">CSOMAGOLÁS</th>
+            <th scope="col">GYÁRTÓ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let medicine of medicines | paginate: {itemsPerPage:16,currentPage:p}">
+            <td><p>I</p></td>
+            <td>{{ medicine.tkSzam }}</td>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.packaging }}</td>
+            <td>{{ medicine.distributor }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-box">
+        <pagination-controls 
+          (pageChange)="p = $event"
+          previousLabel="Előző"
+          nextLabel="Következő"
+          screenReaderPaginationLabel="Lapozás"
+          screenReaderPageLabel="oldal"
+          screenReaderCurrentLabel="Jelenlegi oldal"
+        ></pagination-controls>
+      </div>
+
+    </div>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
+</div>

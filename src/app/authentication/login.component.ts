@@ -33,6 +33,9 @@ export class LoginComponent implements OnInit {
         this.user.password = this.password;
 
         this.authService.loginUser(this.user).subscribe(data => {
+            if(data != null){
+                this.router.navigate(['/home']);
+            }
         })
     }
 

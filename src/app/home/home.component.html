@@ -1,0 +1,45 @@
+<div class="home-container">
+
+    <!--Navigaton bar-->
+    <div class="nav" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+        <p class="logo"></p>
+        <p class="nav-title">Elderhealth</p>
+        <button class="admin">
+          <span>Admin</span>
+        </button><p class="divider1"></p>
+        <button class="calendar" >
+          <span>Naptár</span>
+        </button>
+        <p class="divider2"></p>
+        <button class="medicines" >
+          <span>Gyógyszerek</span>
+        </button>
+        <p class="divider3"></p>
+        <button class="profil" >
+          <span>Fiók</span>
+        </button>
+        <button class="logout">
+          <span>Kijelentkezés</span>
+        </button>
+    </div>
+
+    <div class="part-container">
+      <div class="calendar-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+        <app-calendar [showToolbar]="false"></app-calendar>
+      </div>
+      <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+      </div>
+    </div>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
+</div>
