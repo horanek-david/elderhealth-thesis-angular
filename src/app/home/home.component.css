@@ -1,13 +1,20 @@
 .home-container {
     margin: auto;
     position: relative;
-    height: 880px;
+    min-height: 915px;
+    background-color: rgba(245, 245, 245, 0.089);
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.home-container-ww {
+    margin: auto;
+    width: 100%;
+    position: relative;
     background-color: rgba(245, 245, 245, 0.089);
     box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
 
 .nav {
-    position: relative;
     border-radius: 7px;
     display: flex;
     align-items: center;
@@ -15,43 +22,94 @@
     box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
 
-.nav.dark-theme, .main-container.dark-theme, .calendar-container.dark-theme {
+.nav-ww {
+    width: 100%;
+    max-height: 40px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.nav p {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.nav-ww p {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.nav.dark-theme,
+.main-container.dark-theme,
+.main-container-ww.dark-theme,
+.calendar-container.dark-theme {
     background-color: #161616b7;
 }
 
-.nav.light-theme, .main-container.light-theme, .calendar-container.light-theme {
+.nav.light-theme,
+.main-container.light-theme,
+.main-container-ww.light-theme,
+.calendar-container.light-theme {
     background-color: #ffffff;
 }
 
-.nav-title {
-    color: #ffffff;
-    margin-right: 1450px;
+.nav-ww.light-theme,
+.main-container.light-theme,
+.calendar-container.light-theme {
+    background-color: #ffffff;
+}
+
+.nav .nav-title {
+    margin-right: 600px;
+    color: #1d4ed8;
     font-size: 19px;
     font-weight: 800;
     letter-spacing: -0.025em;
     text-transform: uppercase;
+    cursor: pointer;
 }
 
-.logo {
-    position: absolute;
+.nav-ww .nav-title {
+    margin-right: 0px;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.nav .logo {
     background: transparent;
     border: none;
     cursor: pointer;
-    margin-right: 2280px;
-    width: 130px;
+    width: 35px;
     height: 34px;
-    background-image: url('../../assets/icons/health.png');
     background-repeat: no-repeat;
     background-position: right;
+    background-image: url('../../assets/icons/health_blue.png');
 }
 
-.calendar {
-    position: absolute;
+.nav-ww .logo {
     background: transparent;
     border: none;
     cursor: pointer;
-    margin-right: 720px;
-    width: 150px;
+    width: 22px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-image: url('../../assets/icons/health_blue_20.png');
+}
+
+
+.nav .calendar {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 220px;
     height: 34px;
     background-image: url('../../assets/icons/calendar.png');
     background-repeat: no-repeat;
@@ -59,7 +117,7 @@
     background-position: right;
 }
 
-.calendar span{
+.nav .calendar span {
     color: #64748b;
     text-transform: uppercase;
     font-size: 20px;
@@ -67,21 +125,19 @@
     letter-spacing: -0.025em;
 }
 
-.calendar:hover {
+.nav .calendar:hover {
     background-image: url('../../assets/icons/calendar_blue.png');
 }
 
-.calendar span:hover {
+.nav .calendar span:hover {
     color: #2563eb;
 }
 
-.admin {
-    position: absolute;
+.nav .admin {
     background: transparent;
     border: none;
     cursor: pointer;
-    margin-right: 900px;
-    width: 155px;
+    width: 140px;
     height: 34px;
     background-image: url('../../assets/icons/admin.png');
     background-repeat: no-repeat;
@@ -89,7 +145,7 @@
     background-position: right;
 }
 
-.admin span{
+.nav .admin span {
     color: #64748b;
     text-transform: uppercase;
     font-size: 20px;
@@ -97,28 +153,26 @@
     letter-spacing: -0.025em;
 }
 
-.admin:hover {
+.nav .admin:hover {
     background-image: url('../../assets/icons/admin_blue.png');
 }
 
-.admin span:hover {
+.nav .admin span:hover {
     color: #2563eb;
 }
 
-.medicines {
-    position: absolute;
+.nav .medicines {
     background: transparent;
     border: none;
     cursor: pointer;
-    margin-right: 460px;
-    width: 230px;
+    width: 205px;
     height: 34px;
     background-image: url('../../assets/icons/medication.png');
     background-repeat: no-repeat;
     background-position: right;
 }
 
-.medicines span{
+.nav .medicines span {
     color: #64748b;
     font-size: 20px;
     font-weight: 800;
@@ -126,28 +180,27 @@
     text-transform: uppercase;
 }
 
-.medicines:hover {
+.nav .medicines:hover {
     background-image: url('../../assets/icons/medication_blue.png');
 }
 
-.medicines span:hover {
+.nav .medicines span:hover {
     color: #2563eb;
 }
 
-.profil {
-    position: absolute;
+.nav .profil {
     background: transparent;
     border: none;
     cursor: pointer;
-    margin-right: 300px;
-    width: 130px;
+    width: 115px;
     height: 34px;
+    margin-right: 10px;
     background-image: url('../../assets/icons/account_box.png');
     background-repeat: no-repeat;
     background-position: right;
 }
 
-.profil span{
+.nav .profil span {
     color: #64748b;
     text-transform: uppercase;
     font-size: 20px;
@@ -155,26 +208,25 @@
     letter-spacing: -0.025em;
 }
 
-.profil:hover {
+.nav .profil:hover {
     background-image: url('../../assets/icons/account_box_blue.png');
 }
 
-.profil span:hover {
+.nav .profil span:hover {
     color: #2563eb;
 }
 
-.logout {
-    position: absolute;
+.nav .logout {
     background: #2563eb;
     border: none;
-    cursor: pointer;    
+    cursor: pointer;
     width: 250px;
-    height: 64px;
+    height: 66px;
     background-repeat: no-repeat;
     background-position: right;
 }
 
-.logout span{
+.nav .logout span {
     color: #ffffff;
     text-transform: uppercase;
     font-size: 22px;
@@ -182,54 +234,373 @@
     letter-spacing: -0.025em;
 }
 
-.logout:hover {
+.nav .logout:hover {
     background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
 }
 
-.divider1 {
+.nav .divider1 {
     height: 25px;
+    margin-left: 20px;
     border-right: 2px solid #64748b;
-    margin-right: 175px;
 }
-.divider2 {
+
+.nav .divider2 {
     height: 25px;
+    margin-left: 20px;
     border-right: 2px solid #64748b;
-    margin-right: 265px;
 }
-.divider3 {
+
+.nav .divider3 {
     height: 25px;
+    margin-left: 20px;
     border-right: 2px solid #64748b;
-    margin-right: 425px;
 }
+
+
+
+.nav-ww .calendar {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 92px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-position: right;
+}
+
+.nav-ww .calendar span {
+    padding-left: 4px;
+    padding-right: 2px;
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.nav-ww .calendar span:hover {
+    color: #2563eb;
+}
+
+.nav-ww .home {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 75px;
+}
+
+.nav-ww .home span {
+    padding-left: 2px;
+    padding-right: 2px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+
+.nav-ww .home span:hover {
+    color: #2563eb;
+}
+
+.nav-ww .profil {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 55px;
+}
+
+.nav-ww .profil span {
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+
+.nav-ww .profil span:hover {
+    color: #2563eb;
+}
+
+.nav-ww .logout {
+    background: #2563eb;
+    border: none;
+    cursor: pointer;
+    width: 105px;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.nav-ww .logout span {
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.nav-ww .logout:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.nav-ww .divider1 {
+    margin-top: 19px;
+    height: 17px;
+    border-right: 2px solid #64748b;
+}
+
+.nav-ww .divider2 {
+    margin-top: 19px;
+    height: 17px;
+    margin-left: 20px;
+    border-right: 2px solid #64748b;
+}
+
+.nav-ww .divider3 {
+    margin-top: 19px;
+    height: 17px;
+    margin-left: 20px;
+    border-right: 2px solid #64748b;
+}
+
+
 
 .part-container {
     display: flex;
+    min-height: 845px;
+    width: 100%;
 }
 
-.calendar-container {
+.part-container-ww {
+    min-height: 915px;
+}
+
+.part-container .calendar-container {
+    margin-left: 10px;
     margin-top: 5px;
-    margin-right: 5px;
-    height: 810px;
-    width: 370px;
+    margin-right: 10px;
+    min-height: 470px;
+    width: 500px;
+    padding: 10px;
     background-color: #ffffff;
     position: relative;
     border-radius: 7px;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
 
+.part-container-ww .calendar-container {
+    margin: 2px;
+    margin-top: 5px;
+    min-height: 470px;
+    width: 98%;
+    padding: 10px;
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.part-container .todays-medicine {
+    margin-left: 10px;
+    margin-top: 5px;
+    min-height: 335px;
+    width: 500px;
+    padding: 10px;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.part-container-ww .todays-medicine {
+    margin: 2px;
+    margin-top: 5px;
+    min-height: 100px;
+    width: 98%;
+    padding: 10px;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.todays-medicine.light-theme {
+    background-color: #ffffff;
+}
+
+.todays-medicine.dark-theme {
+    background-color: #161616;
+}
+
+.medicine {
+    padding-left: 5px;
+}
+
+.time {
+    font-weight: 800;
+}
+
+.medicine .name {
+    font-weight: 300;
+    font-style: italic;
+}
+
+.my-medicine {
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    border-bottom: 3px solid #1d4ed8;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    color: #1d4ed8;
+}
 
 .main-container {
     margin-top: 5px;
+    margin-right: 10px;
     height: 810px;
-    width: 1500px;
-    background-color: #ffffff;
+    width: 100%;
     position: relative;
     border-radius: 7px;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
 
+.main-container-ww {
+    margin: 2px;
+    margin-top: 5px;
+    min-height: 490px;
+    padding: 10px;
+    width: 98%;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
 
+.main-container .picture {
+    height: 170px;
+    margin: 10px;
+    min-width: 1300px;
+    background-image: url('../../assets/icons/medicine-picture.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.main-container-ww .picture {
+    height: 70px;
+    width: 98%;
+    background-image: url('../../assets/icons/medicine-picture.png');
+    border-radius: 8px;
+}
+
+.main-container
+.medicine-still,
+.main-container
+.medicine-late {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-content: start;
+    justify-content: start;
+    margin: 10px;
+    min-height: 300px;
+    width: 98.5%;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, .12), inset 0 6px 18px rgba(0, 0, 0, .20), inset 0 -6px 18px rgba(255, 255, 255, .85);
+}
+
+.main-container-ww
+.medicine-still,
+.main-container-ww
+.medicine-late {
+    margin-top: 10px;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    width: 98%;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, .12), inset 0 6px 18px rgba(0, 0, 0, .20), inset 0 -6px 18px rgba(255, 255, 255, .85);
+}
+
+.meds {
+    display: flex;
+    margin: 10px;
+    height: 50px;
+    width: 323px;
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.hour {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 18%;
+    height: 100%;
+    font-weight: bold;
+}
+
+.medicine-still .meds .name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 64%;
+    height: 100%;
+    font-size: 11px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.medicine-still .meds .ok {
+    width: 10%;
+    background-color: rgb(16, 202, 16);
+    background-image: url('../../assets/icons/tick.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border: none;
+}
+
+.medicine-late .meds .question {
+    width: 10%;
+    background-color: rgb(202, 168, 16);
+    background-image: url('../../assets/icons/tick.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border: none;
+}
+
+.medicine-late .meds .name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 72%;
+    height: 100%;
+    font-size: 11px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.amount {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 12%;
+    height: 100%;
+    font-size: 12px;
+}
 
 #toggle-btn {
     position: fixed;
@@ -288,6 +659,7 @@
 .dark-show {
     display: block;
 }
+
 .dark-not-show {
     display: none;
 }
@@ -295,6 +667,7 @@
 .light-show {
     display: block;
 }
+
 .light-not-show {
     display: none;
 }

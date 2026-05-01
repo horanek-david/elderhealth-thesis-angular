@@ -6,8 +6,10 @@ import { RegisterComponent } from './registration/register.component';
 import { HomeComponent } from './home/home.component';
 import { ScheduleComponent } from './schedule/schedule.component';
 import { MedicinesComponent } from './medicines/medicines.component';
+import { AccountComponent } from './account/account.component';
 
 const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' }, // alapértelmezett
   {
     path: 'login',
     component: LoginComponent
@@ -26,7 +28,11 @@ const routes: Routes = [
   },{
     path: 'medicines',
     component: MedicinesComponent
-  }
+  },{
+    path: 'account',
+    component: AccountComponent
+  },
+  { path: '**', redirectTo: 'login' } 
 ];
 
 @NgModule({

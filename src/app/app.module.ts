@@ -1,5 +1,5 @@
-import { NgModule } from '@angular/core';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { LOCALE_ID, NgModule } from '@angular/core';
+import { NgbModule, NgbTimepicker } from '@ng-bootstrap/ng-bootstrap';
 import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -19,6 +19,14 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { MedicinesComponent } from './medicines/medicines.component';
 import { InterceptorService } from './services/interceptor.service';
 
+import { registerLocaleData } from '@angular/common';
+import localeHu from '@angular/common/locales/hu';
+import { ModalComponent } from './medicines/modal/modal.component';
+import { SchModalComponent } from './schedule/modal/schmodal.component';
+import { AlertComponent } from './alert/alert.component';
+import { AccountComponent } from './account/account.component';
+registerLocaleData(localeHu);
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -27,7 +35,11 @@ import { InterceptorService } from './services/interceptor.service';
     HomeComponent,
     ScheduleComponent,
     MedicinesComponent,
-    CalendarComponent
+    CalendarComponent,
+    ModalComponent,
+    SchModalComponent,
+    AlertComponent,
+    AccountComponent
   ],
   imports: [
     NgbModule,
@@ -41,9 +53,12 @@ import { InterceptorService } from './services/interceptor.service';
     CalendarWeekModule,
     CalendarDayModule,
     NgxPaginationModule,
+    FormsModule,
+    NgbTimepicker
   ],
   providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: InterceptorService, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: InterceptorService, multi: true },
+    { provide: LOCALE_ID, useValue: 'hu' }
   ],
   bootstrap: [AppComponent]
 })

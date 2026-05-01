@@ -1,0 +1,86 @@
+:host {
+    position: fixed;
+    top: 30px;
+    right: 15px;
+    z-index: 10;
+}
+
+.alert-body {
+    width: 700px;
+    height: 50px;
+    display: flex;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.hide {
+    visibility: hidden;
+}
+
+.show {
+    visibility: visible;
+}
+
+.colour-warning {
+    border-top: 4px solid #bb1111;
+}
+
+.colour-success {
+    border-top: 4px solid #42c50f;
+}
+
+.alert-img {
+    display: flex;
+    align-items: center;
+    justify-content: center ;
+    width: 10%;
+    border-top-left-radius: 7px;
+    border-bottom-left-radius: 7px;
+}
+
+
+.icon {
+    width: 30px;
+    height: 30px;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: center;
+}
+
+.error {
+    background-image: url('../../assets/icons/error.png');
+}
+
+.ok {
+    background-image: url('../../assets/icons/ok.png');
+}
+
+.alert-text {
+    display: flex;
+    width: 90%;
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+}
+
+.text {
+    width: 90%;
+    height: 100%;
+    padding-top: 10px;
+    font-weight: 600;
+}
+
+.close {
+    width: 10%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-position: center;
+}
+
+.error-close {
+    background-image: url('../../assets/icons/close_error.png');
+}
+
+.ok-close {
+    background-image: url('../../assets/icons/close_ok.png');
+}

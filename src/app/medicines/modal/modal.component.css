@@ -1,0 +1,151 @@
+.modal-body {
+    min-height: 500px;
+}
+
+.medicine-name {
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    color: #2563eb;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.title {
+    margin: 30px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+.amount {
+    margin-left: 300px;
+}
+
+.date-amount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.from-date, .to-date {
+    height: 50px;
+    width: 150px;
+    padding: 5px;
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.to-date {
+    margin-left: 20px;
+}
+
+.amount-picker {
+    display: block;
+    margin-left: 100px;
+}
+.amount-row1, .amount-row2{
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+}
+
+.checkboxes {
+    display: flex;
+    margin-bottom: 40px;
+    gap: 20px;
+    justify-content: center;
+}
+
+.day-checkbox .day-input {
+    display: none;
+}
+
+.label-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.day-checkbox .day-input + .label-btn {
+    width: 70px;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    color: #000000;
+    font-weight: 600;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.day-checkbox .day-input + .label-btn:before {
+    display: none;
+}
+
+.day-checkbox .day-input + .label-btn {
+    overflow: hidden;
+    transition: all 0.2s ease;
+    font-family: sans-serif;
+    background: #f8fafc;
+}
+
+.day-checkbox .day-input + .label-btn:active {
+    background: #f8fafc;
+}
+.day-checkbox .day-input:checked + .label-btn {
+    background: #2563eb;
+}
+
+
+.date-pickers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-remove-btns {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-show {
+    width: 50px;
+    height: 45px;
+    margin-left: 15px;
+    border: none;
+    background-color: transparent;
+    background-image: url('../../../assets/icons/add_2_grey.png');
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.add-show:hover {
+    background-image: url('../../../assets/icons/add_2_blue.png');
+}
+.add-dont-show {
+    display: none;
+}
+
+.remove-show {
+    width: 50px;
+    height: 45px;
+    margin-left: 15px;
+    border: none;
+    background-color: transparent;
+    background-image: url('../../../assets/icons/remove.png');
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.remove-show:hover {
+    background-image: url('../../../assets/icons/remove_blue.png');
+}
+.remove-dont-show {
+    display: none;
+}

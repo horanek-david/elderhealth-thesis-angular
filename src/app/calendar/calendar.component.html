@@ -1,29 +1,36 @@
-<div *ngIf="showToolbar">
-    <button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Előző</button>
-    <button mwlCalendarToday [(viewDate)]="viewDate">Ma</button>
-    <button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Következő</button>
-
-    <h3>{{ viewDate | calendarDate: (view + 'ViewTitle') : 'hu' }}</h3>
-
-    <button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">Hónap</button>
-    <button (click)="setView(CalendarView.Week)"  [class.active]="view === CalendarView.Week">Hét</button>
-    <button (click)="setView(CalendarView.Day)"   [class.active]="view === CalendarView.Day">Nap</button>
+<div *ngIf="showToolbar" [ngClass]="isMobile ? 'calendar-header-ww' : 'calendar-header'">
+    <div class="date-buttons">
+        <button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">Hónap</button>
+        <button (click)="setView(CalendarView.Week)"  [class.active]="view === CalendarView.Week">Hét</button>
+        <button (click)="setView(CalendarView.Day)"   [class.active]="view === CalendarView.Day">Nap</button>
+    </div>
+    <div class="prevnext-buttons">
+        <h3>{{ viewDate | calendarDate: (view + 'ViewTitle') : 'hu' }}</h3>
+        <button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Előző</button>
+        <button mwlCalendarToday [(viewDate)]="viewDate">Ma</button>
+        <button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()">Következő</button>
+    </div>
 </div>
 
 <mwl-calendar-month-view
     *ngIf="view === CalendarView.Month"
     [viewDate]="viewDate"
-    [events]="events">
+    [events]="events"
+    [locale]="'hu'"
+    [weekStartsOn]="1">
 </mwl-calendar-month-view>
 
 <mwl-calendar-week-view
     *ngIf="view === CalendarView.Week"
     [viewDate]="viewDate"
-    [events]="events">
+    [events]="events"
+    [locale]="'hu'"
+    [weekStartsOn]="1">
 </mwl-calendar-week-view>
 
 <mwl-calendar-day-view
     *ngIf="view === CalendarView.Day"
     [viewDate]="viewDate"
-    [events]="events">
+    [events]="events"
+    [locale]="'hu'">
 </mwl-calendar-day-view>

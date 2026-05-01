@@ -1,0 +1,15 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">GYÓGYSZER MENNYISÉG HOZZÁADÁSA</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body">
+    <form>
+        <label class="title">Mennyiség:</label>
+        <input type="number" [(ngModel)]="amount" name="amount" id="amount1" class="amount"/>
+        <label class="title">Lejárati idő:</label>
+        <input type="date" [(ngModel)]="expireDate" id="expireDate" name="expireDate" class="expireDate"/>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="save()">Mentés</button>
+</div>

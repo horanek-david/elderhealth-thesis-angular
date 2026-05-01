@@ -1,6 +1,6 @@
 <!--Element container card-->
 <div class="background">
-  <div class="container">
+  <div [ngClass]="isMobile ? 'container-ww' : 'container'">
     <div class="card" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
 
       <!--Header title-->

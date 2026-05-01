@@ -1,0 +1,109 @@
+<div [ngClass]="isMobile ? 'home-container-ww' : 'home-container'">
+
+    <!--Navigaton bar-->
+    <div [ngClass]="[isMobile ? 'nav-ww' : 'nav', isDarkMode ? 'dark-theme' : 'light-theme']">
+        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" (click)="homePage()"></p>
+        <p class="nav-title" *ngIf="!isMobile" (click)="homePage()">Elderhealth</p>
+        <ng-container *ngIf="!isMobile">
+          <button class="admin">
+            <span>Admin</span>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="isMobile">
+          <button class="home" (click)="homePage()">
+            <span>Főoldal</span>
+          </button>
+        </ng-container>
+        <p class="divider1"></p>
+        <button class="calendar" (click)="calendarPage()">
+          <span>Gyógyszereim</span>
+        </button>
+        <ng-container *ngIf="!isMobile">
+          <p class="divider2"></p>
+          <button class="medicines" (click)="medicinesPage()">
+            <span>Gyógyszerek</span>
+          </button>
+        </ng-container>
+        <p class="divider3"></p>
+        <button class="profil" (click)="accountPage()">
+          <span>Fiók</span>
+        </button>
+        <button class="logout" (click)="logout()">
+          <span>Kijelentkezés</span>
+        </button>
+    </div>
+
+    <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+
+      <div class="account-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+        <div><img [src]="'../../assets/icons/avatar.jpg'" alt="medicine icon" class="avatar"/></div>
+        <div class="informations">
+          <p class="full-name">
+            Horanek Dávid
+            <ng-container *ngIf="!isMobile">
+              <img [src]="'../../assets/icons/edit_16.png'" alt="medicine icon" class="edit-name"/>
+            </ng-container>
+          </p>
+          <p class="email">Email: </p>
+          <p class="password">Password: ******</p>
+        </div>
+      </div>
+
+      <div class="table-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+        <table class="table table-striped" [ngClass]="isDarkMode ? 'dark-striped' : ''">
+            <thead>
+            <tr>
+                <th class="col-icon" scope="col">#</th>
+                <th class="col-qty" scope="col">Mennyiség</th>
+                <th class="col-name" scope="col">Gyógyszer neve</th>
+                <th class="col-date" scope="col">Bevétel ideje</th>
+                <ng-container *ngIf="!isMobile">
+                    <th class="col-pack" scope="col">Csomag mérete</th>
+                </ng-container>
+                <ng-container *ngIf="!isMobile">
+                    <th scope="col">Lejárati ideje</th>
+                </ng-container>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let instock of instocks | paginate: {itemsPerPage:16,currentPage:p}">
+                <td class="col-icon" ><img [src]="decideInstockIcon(instock.amount)" alt="instock icon" class="instock-icon"/></td>
+                <td class="col-qty" >{{ instock.amount }}</td>
+                <td class="col-name" >{{ instock.medicineName }}</td>
+                <td class="col-date" >{{ (instock.inStockDate || '').split('.')[0] }}</td>
+                <ng-container *ngIf="!isMobile">
+                    <td class="col-pack" >{{ instock.packaging }}</td>
+                </ng-container>
+                <ng-container *ngIf="!isMobile">
+                    <td>{{ instock.expiringDate }}</td>
+                </ng-container>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="page-box">
+            <pagination-controls 
+            (pageChange)="p = $event"
+            previousLabel="Előző"
+            nextLabel="Következő"
+            screenReaderPaginationLabel="Lapozás"
+            screenReaderPageLabel="oldal"
+            screenReaderCurrentLabel="Jelenlegi oldal"
+            ></pagination-controls>
+        </div>
+      </div>
+      
+    </div>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
+</div>  

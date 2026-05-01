@@ -1,35 +1,76 @@
-<div class="home-container">
+<div [ngClass]="isMobile ? 'home-container-ww' : 'home-container'">
 
     <!--Navigaton bar-->
-    <div class="nav" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
-        <p class="logo"></p>
-        <p class="nav-title">Elderhealth</p>
-        <button class="admin">
-          <span>Admin</span>
-        </button><p class="divider1"></p>
-        <button class="calendar" >
-          <span>Naptár</span>
+    <div [ngClass]="[isMobile ? 'nav-ww' : 'nav', isDarkMode ? 'dark-theme' : 'light-theme']">
+        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" (click)="homePage()"></p>
+        <p class="nav-title" *ngIf="!isMobile" (click)="homePage()">Elderhealth</p>
+        <ng-container *ngIf="!isMobile">
+          <button class="admin">
+            <span>Admin</span>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="isMobile">
+          <button class="home" (click)="homePage()">
+            <span>Főoldal</span>
+          </button>
+        </ng-container>
+        <p class="divider1"></p>
+        <button class="calendar" (click)="calendarPage()">
+          <span>Gyógyszereim</span>
         </button>
-        <p class="divider2"></p>
-        <button class="medicines" >
-          <span>Gyógyszerek</span>
-        </button>
+        <ng-container *ngIf="!isMobile">
+          <p class="divider2"></p>
+          <button class="medicines" (click)="medicinesPage()">
+            <span>Gyógyszerek</span>
+          </button>
+        </ng-container>
         <p class="divider3"></p>
-        <button class="profil" >
+        <button class="profil" (click)="accountPage()">
           <span>Fiók</span>
         </button>
-        <button class="logout">
+        <button class="logout" (click)="logout()">
           <span>Kijelentkezés</span>
         </button>
     </div>
 
-    <div class="part-container">
-      <div class="calendar-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
-        <app-calendar [showToolbar]="false"></app-calendar>
+    <div [ngClass]="isMobile ? 'part-container-ww' : 'part-container'">
+      <div class="left-side">
+        <div class="calendar-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+          <app-calendar [showToolbar]="false"></app-calendar>
+        </div>
+        <div class="todays-medicine" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+          <h3 class="my-medicine">Mai gyógyszer bevétel</h3>
+          <p *ngFor="let schedule of activeSchedules" class="medicine" [style.borderLeftWidth.px]="6" [style.borderLeftStyle]="'solid'" [style.borderLeftColor]="schedule.colour || '#327132'">
+            <span class="time">{{schedule.times}}</span> - <span class="name">{{schedule.name}}</span>
+          </p>
+        </div>
       </div>
-      <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+      
+      <div [ngClass]="[isMobile ? 'main-container-ww' : 'main-container', isDarkMode ? 'dark-theme' : 'light-theme']">
+        <div class="picture"></div>
+        <div class="medicine-still">
+          <ng-container *ngFor="let intake of todaysMedicineIntake">
+            <div *ngIf="!intake.isLate" class="meds">
+              <div class="hour">{{intake.time.hour}}:00</div>
+              <p class="name">{{intake.medicineName}}</p>
+              <p class="amount">{{intake.amount}}db</p>
+              <button class="ok" (click)="takeMedicine(intake.amount, intake.id, intake.batchId, intake.availableAmount)"></button>
+            </div>
+          </ng-container>
+        </div>
+        <div class="medicine-late">
+          <ng-container *ngFor="let intake of todaysMedicineIntake">
+            <div *ngIf="intake.isLate" class="meds" [style.border-color]="intake.isBevette ? '#16a34a' : '#dc2626'" [style.border-width.px]="2" [style.border-style]="'solid'">
+              <div class="hour" [ngStyle]="{ color: intake.isBevette ? 'green' : 'red'}">{{intake.time.hour}}:00</div>
+              <p class="name">{{intake.medicineName}}</p>
+              <p class="amount">{{intake.amount}}db</p>
+              <button class="question" (click)="takeMedicine(intake.amount, intake.id, intake.batchId, intake.availableAmount)" *ngIf="!intake.isBevette"></button>
+            </div>
+          </ng-container>
+        </div>
       </div>
     </div>
+  <app-alert [text]="text" [(show)]="showMessage" [isError]="isError" ></app-alert>
 </div>
 
 <div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
@@ -42,4 +83,4 @@
   <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
     <span class="toggle-light"></span>
   </button>
-</div>
+</div>  

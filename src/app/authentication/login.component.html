@@ -1,10 +1,10 @@
 <!--Element container card-->
 <div class="background">
-  <div class="container">
+  <div [ngClass]="isMobile ? 'container-ww' : 'container'">
     <div class="card" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
 
       <!--Header title-->
-      <div class="card-header">
+      <div class="login-card-header">
         <h2>Elderhealth Gyógyszerközpont</h2>
         <p>Jelentkezzen be a fiókjába</p>
       </div>
@@ -74,6 +74,8 @@
     </div>
 
   </div>
+  
+  <app-alert [text]="text" [(show)]="showMessage" [isError]="isError" ></app-alert>
 </div>
 
 <div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">

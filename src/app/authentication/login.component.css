@@ -12,6 +12,10 @@
     max-width: 450px;
 }
 
+.container-ww {
+    width: 100%;
+}
+
 .card {
     border-radius: 12px;
     padding: 40px;
@@ -30,7 +34,7 @@
 .card.light-theme {
     background: #ffffff;
     border: 1px solid #e1e5e9;
-    border-top: 4px solid #000000;
+    border-top: 4px solid #ccc6c6;
 }
 
 .card:hover {
@@ -39,12 +43,16 @@
         0 25px 60px rgba(0, 0, 0, 0.1);
 }
 
-.card-header {
+.login-card-header {
+    padding-top: 30px;
     text-align: center;
     margin-bottom: 36px;
+    display: grid;
+    text-align: center;
+    justify-content: center;
 }
 
-.card-header h2 {
+.container .login-card-header h2 {
     color: #1e293b;
     font-size: 1.875rem;
     font-weight: 600;
@@ -52,7 +60,16 @@
     letter-spacing: -0.025em;
 }
 
-.card-header p {
+.container-ww .login-card-header h2 {
+    color: #1e293b;
+    width: 200px;
+    font-size: 1.275rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+}
+
+.login-card-header p {
     color: #64748b;
     font-size: 15px;
     font-weight: 400;
@@ -61,6 +78,7 @@
 .input-position {
     margin-bottom: 30px;
     margin-right: 42px;
+    width: 100%;
 }
 
 .input-design {
@@ -105,7 +123,7 @@
 .password-show {
     position: absolute;
     top: 50%;
-    left: 95%;
+    left: 85%;
     transform: translateY(-50%);
     background: none;
     border: none;
@@ -396,4 +414,8 @@
 }
 .light-not-show {
     display: none;
+}
+
+.alert {
+    position: relative;
 }

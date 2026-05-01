@@ -1,0 +1,9 @@
+<div class="alert-body" [ngClass]="isError ? 'colour-warning' : 'colour-success'" [ngClass]="show ? 'show' : 'hide'">
+    <div class="alert-img">
+        <span class="icon" [ngClass]="isError ? 'error' : 'ok'"></span>
+    </div>
+    <div class="alert-text">
+        <p class="text">{{text}}</p>
+        <span class="close" [ngClass]="isError ? 'error-close' : 'ok-close'" (click)="close()"></span>
+    </div>
+</div>

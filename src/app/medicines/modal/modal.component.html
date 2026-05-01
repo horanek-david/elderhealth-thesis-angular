@@ -1,0 +1,85 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">GYÓGYSZER BEVÉTELE</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body">
+    <form>
+        <label class="medicine-name">{{row.name}}</label>
+        <label class="title">Mely napokon</label>
+        <div class="checkboxes">
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.monday" name="monday" id="day1" type="checkbox"/>
+                <label class="label-btn" for="day1">HE</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.tuesday" name="tuesday" id="day2" type="checkbox"/>
+                <label class="label-btn" for="day2">KE</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.wednesday" name="wednesday" id="day3" type="checkbox"/>
+                <label class="label-btn" for="day3">SZE</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.thursday" name="thursday" id="day4" type="checkbox"/>
+                <label class="label-btn" for="day4">CS</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.friday" name="friday" id="day5" type="checkbox"/>
+                <label class="label-btn" for="day5">PÉ</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.saturday" name="saturday" id="day6" type="checkbox"/>
+                <label class="label-btn" for="day6">SZO</label>
+            </div>
+            <div class="day-checkbox">
+                <input class="day-input" [(ngModel)]="days.sunday" name="sunday" id="day7" type="checkbox"/>
+                <label class="label-btn" for="day7">VA</label>
+            </div>
+        </div>
+
+        <label class="title">Mettől meddig tartson</label>
+        <label class="title amount">Napi hány adag</label>
+        <div class="date-amount">
+            <input class="from-date" type="date" [(ngModel)]="fromDate" id="fromDate" name="fromDate"/> 
+            <input class="to-date" type="date" [(ngModel)]="toDate" id="toDate" name="toDate"/>
+            <div class="amount-picker">
+                <div class="amount-row1">
+                    <div class="day-checkbox">
+                        <input class="day-input" [(ngModel)]="amount" name="amount" id="amount1" type="radio" [value]="0.5"/>
+                        <label class="label-btn" for="amount1">0,5</label>
+                    </div>
+                    <div class="day-checkbox">
+                        <input class="day-input" [(ngModel)]="amount" name="amount" id="amount2" type="radio" [value]="1"/>
+                        <label class="label-btn" for="amount2">1</label>
+                    </div>
+                </div>
+                <div class="amount-row2">
+                    <div class="day-checkbox">
+                        <input class="day-input" [(ngModel)]="amount" name="amount" id="amount3" type="radio" [value]="1.5"/>
+                        <label class="label-btn" for="amount3">1,5</label>
+                    </div>
+                    <div class="day-checkbox">
+                        <input class="day-input" [(ngModel)]="amount" name="amount" id="amount5" type="radio" [value]="2"/>
+                        <label class="label-btn" for="amount5">2</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <label class="title">Mely órákban</label>
+        <label class="">(Plussz gomb megnyomásával többszöri bevételt is lehet megadni)</label>
+        
+    </form>
+    <div class="date-pickers">
+        <div *ngFor="let t of times; let i = index">
+            <ngb-timepicker [(ngModel)]="times[i]" [ngModelOptions]="{standalone: true}"></ngb-timepicker>
+        </div>
+        <div class="add-remove-btns">
+            <button class="add-show" (click)="addTime()" [ngClass]="isAtLimit ? 'add-dont-show' : 'add-show'"></button>
+            <button class="remove-show" (click)="removeTime()" [ngClass]="isAtFirst ? 'remove-dont-show' : 'remove-show'"></button>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="save()">Mentés</button>
+</div>

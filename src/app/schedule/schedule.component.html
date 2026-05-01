@@ -1,1 +1,75 @@
-<app-calendar></app-calendar>
+<div [ngClass]="isMobile ? 'home-container-ww' : 'home-container'">
+
+    <!--Navigaton bar-->
+    <div [ngClass]="[isMobile ? 'nav-ww' : 'nav', isDarkMode ? 'dark-theme' : 'light-theme']">
+        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" (click)="homePage()"></p>
+        <p class="nav-title" *ngIf="!isMobile" (click)="homePage()">Elderhealth</p>
+        <ng-container *ngIf="!isMobile">
+          <button class="admin">
+            <span>Admin</span>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="isMobile">
+          <button class="home" (click)="homePage()">
+            <span>Főoldal</span>
+          </button>
+        </ng-container>
+        <p class="divider1"></p>
+        <button class="calendar" (click)="calendarPage()">
+          <span>Gyógyszereim</span>
+        </button>
+        <ng-container *ngIf="!isMobile">
+          <p class="divider2"></p>
+          <button class="medicines" (click)="medicinesPage()">
+            <span>Gyógyszerek</span>
+          </button>
+        </ng-container>
+        <p class="divider3"></p>
+        <button class="profil" (click)="accountPage()">
+          <span>Fiók</span>
+        </button>
+        <button class="logout" (click)="logout()">
+          <span>Kijelentkezés</span>
+        </button>
+    </div>
+
+
+    <div [ngClass]="isMobile ? 'part-container-ww' : 'part-container'">
+        <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+            <app-calendar></app-calendar>
+        </div>
+        <div class="medicine-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
+          <h3 class="my-medicines">Gyógyszerei</h3>
+          <div class="medicine-grid">
+            <div *ngFor="let medicine of medicines" class="medicine-card" [style.borderLeftWidth.px]="8" [style.borderLeftStyle]="'solid'" [style.borderLeftColor]="medicine.colour || '#327132'">
+              <div class="medicine-information">
+                <h3>{{medicine.medicineName}}</h3>
+                <p class="useable">Készleten: {{availableMedicineAmount(medicine).usable}} db</p>
+                <p class="consumed">Elhasznált: {{availableMedicineAmount(medicine).consumed}} db</p>
+                <p class="from-to">Bevételi időtartam: <span>{{medicine.fromDate}}</span>-tól <span>{{medicine.toDate}}</span>-ig</p>
+              </div>
+              <ng-container *ngIf="!isMobile">
+                <div class="buttons">
+                  <button class="remove-item" (click)="removeItem(medicine)"></button>
+                  <button class="add-amount" (click)="addItem(medicine)"></button>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+    </div>
+
+  <app-alert [text]="text" [(show)]="showMessage" [isError]="isError" ></app-alert>
+</div>
+
+<div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">
+  <button id="toggle-btn" class="dark-btn" (click)="toggleTheme()">
+    <span class="toggle-dark"></span>
+  </button>
+</div>
+
+<div [ngClass]="isDarkMode ? 'light-not-show' : 'light-show'">
+  <button id="toggle-btn2" class="light-btn" (click)="toggleTheme()">
+    <span class="toggle-light"></span>
+  </button>
+</div> 

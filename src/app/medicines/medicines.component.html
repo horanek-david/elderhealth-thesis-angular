@@ -1,30 +1,41 @@
-<div class="home-container">
+<div [ngClass]="isMobile ? 'home-container-ww' : 'home-container'">
 
     <!--Navigaton bar-->
-    <div class="nav" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
-        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'"></p>
-        <p class="nav-title">Elderhealth</p>
-        <button class="admin">
-          <span>Admin</span>
-        </button><p class="divider1"></p>
-        <button class="calendar" >
-          <span>Naptár</span>
+    <div [ngClass]="[isMobile ? 'nav-ww' : 'nav', isDarkMode ? 'dark-theme' : 'light-theme']">
+        <p class="logo" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'" (click)="homePage()"></p>
+        <p class="nav-title" *ngIf="!isMobile" (click)="homePage()">Elderhealth</p>
+        <ng-container *ngIf="!isMobile">
+          <button class="admin">
+            <span>Admin</span>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="isMobile">
+          <button class="home" (click)="homePage()">
+            <span>Főoldal</span>
+          </button>
+        </ng-container>
+        <p class="divider1"></p>
+        <button class="calendar" (click)="calendarPage()">
+          <span>Gyógyszereim</span>
         </button>
-        <p class="divider2"></p>
-        <button class="medicines" >
-          <span>Gyógyszerek</span>
-        </button>
+        <ng-container *ngIf="!isMobile">
+          <p class="divider2"></p>
+          <button class="medicines" (click)="medicinesPage()">
+            <span>Gyógyszerek</span>
+          </button>
+        </ng-container>
         <p class="divider3"></p>
-        <button class="profil" >
+        <button class="profil" (click)="accountPage()">
           <span>Fiók</span>
         </button>
-        <button class="logout">
+        <button class="logout" (click)="logout()">
           <span>Kijelentkezés</span>
         </button>
     </div>
 
+
     <div class="main-container" [ngClass]="isDarkMode ? 'dark-theme' : 'light-theme'">
-      
+
       <div class="search">
         <input class="search-input" type="search" name="search"
                 [(ngModel)]="enteredSearchValue" 
@@ -37,19 +48,25 @@
         <thead>
           <tr>
             <th scope="col">#</th>
-            <th scope="col">TKSZÁM</th>
+            <th scope="col">ATC KÓD</th>
             <th scope="col">NÉV</th>
+            <th scope="col">INN</th>
             <th scope="col">CSOMAGOLÁS</th>
             <th scope="col">GYÁRTÓ</th>
+            <th scope="col">TKSZÁM</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let medicine of medicines | paginate: {itemsPerPage:16,currentPage:p}">
-            <td><p>I</p></td>
-            <td>{{ medicine.tkSzam }}</td>
+            <td><img [src]="decideMedicineIcon(medicine.packaging)" alt="medicine icon" class="medicine-icon"/></td>
+            <td>{{ medicine.atcCodes }}</td>
             <td>{{ medicine.name }}</td>
+            <td>{{ medicine.inn }}</td>
             <td>{{ medicine.packaging }}</td>
             <td>{{ medicine.distributor }}</td>
+            <td>{{ medicine.tkSzam }}</td>
+            <td><button class="add" (click)="addItem(medicine)"></button></td>
           </tr>
         </tbody>
       </table>
@@ -64,8 +81,8 @@
           screenReaderCurrentLabel="Jelenlegi oldal"
         ></pagination-controls>
       </div>
-
     </div>
+    <app-alert [text]="text" [(show)]="showMessage" [isError]="isError" ></app-alert>
 </div>
 
 <div [ngClass]="isDarkMode ? 'dark-show' : 'dark-not-show'">

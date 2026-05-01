@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { User } from "../model/user";
 import { Router } from "@angular/router";
 import { RegisterService } from "../services/register.service";
+import { DeviceService } from "../services/device.service";
 
 @Component({
     selector: 'app-register',
@@ -13,6 +14,7 @@ export class RegisterComponent implements OnInit {
     constructor(
         private registerService: RegisterService,
         private router: Router,
+        private deviceService: DeviceService
     ) {}
 
     fullName = '';
@@ -21,9 +23,11 @@ export class RegisterComponent implements OnInit {
     password = '';
     birthdate = '';
     user: User | any={};
+
+    isMobile = false;
     
     ngOnInit(): void {
-       
+        this.isMobile = this.deviceService.isWebView();
     }
 
     isDarkMode = false;
